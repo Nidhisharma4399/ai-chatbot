@@ -1,0 +1,22 @@
+services:
+  backend:
+    build: ./app/backend
+    container_name: aichat_backend_blue
+    restart: unless-stopped
+    ports:
+      - "8099:8099"
+    env_file: .env
+    networks: [blue_net]
+
+  frontend:
+    build: ./app/frontend
+    container_name: aichat_frontend_blue
+    restart: unless-stopped
+    ports:
+      - "3099:80"
+    depends_on: [backend]
+    networks: [blue_net]
+
+networks:
+  blue_net:
+    name: aichat_blue_net

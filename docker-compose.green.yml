@@ -1,0 +1,22 @@
+services:
+  backend:
+    build: ./app/backend
+    container_name: aichat_backend_green
+    restart: unless-stopped
+    ports:
+      - "8100:8099"
+    env_file: .env
+    networks: [green_net]
+
+  frontend:
+    build: ./app/frontend
+    container_name: aichat_frontend_green
+    restart: unless-stopped
+    ports:
+      - "3100:80"
+    depends_on: [backend]
+    networks: [green_net]
+
+networks:
+  green_net:
+    name: aichat_green_net

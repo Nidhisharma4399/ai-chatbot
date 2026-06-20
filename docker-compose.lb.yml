@@ -1,0 +1,19 @@
+services:
+  lb:
+    image: nginx:alpine
+    container_name: aichat_lb
+    restart: unless-stopped
+    ports:
+      - "3050:80"
+    volumes:
+      - ./lb/nginx.conf:/etc/nginx/conf.d/default.conf:ro
+      - ./lb/active_upstream.conf:/etc/nginx/upstream/active_upstream.conf:ro
+    networks:
+      - aichat_blue_net
+      - aichat_green_net
+
+networks:
+  aichat_blue_net:
+    external: true
+  aichat_green_net:
+    external: true
